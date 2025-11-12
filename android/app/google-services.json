@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "38423831046",
+    "project_id": "alkysoul-d12e1",
+    "storage_bucket": "alkysoul-d12e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38423831046:android:4c4fa10b611219b06fd987",
+        "android_client_info": {
+          "package_name": "com.paramjal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARCXivToDiFIJnKFT2JfBV89XnoUqJu3w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

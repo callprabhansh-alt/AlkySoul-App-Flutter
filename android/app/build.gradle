@@ -1,0 +1,101 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace "com.paramjal"
+    compileSdk 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled false
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    configurations.all {
+        exclude group: 'com.github.florent37', module: 'assets_audio_player_web'
+    }
+
+    defaultConfig {
+        applicationId "com.paramjal"
+        ndkVersion "27.0.12077973"
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion 36
+        versionCode 26
+        versionName "26.0.0"
+        multiDexEnabled true
+    }
+
+    // Add this dexOptions block
+    dexOptions {
+        javaMaxHeapSize "4g"
+        preDexLibraries true
+    }
+
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword keystoreProperties['storePassword']
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            shrinkResources false
+            // Add this to see what's happening
+            debuggable true
+        }
+
+        release {
+            signingConfig signingConfigs.debug
+            //signingConfig signingConfigs.release
+            minifyEnabled false  // Keep false until ProGuard rules work
+            shrinkResources false
+        }
+    }
+
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.annotation:annotation:1.6.0'
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.0"
+    implementation platform('com.google.firebase:firebase-bom:33.5.1')
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation "com.google.android.gms:play-services-base:18.5.0"
+}
